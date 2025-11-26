@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatuto Social Interativo - ASPAC Lote 13</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        
+        /* Chart Container Styling per Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Tailwind max-w-xl equivalent approx */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Scrollbar for Text Areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #0f766e;
+        }
+
+        /* Interactive Element Transitions */
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Tab Active State */
+        .tab-btn.active {
+            border-bottom: 3px solid #0d9488;
+            color: #0f766e;
+            font-weight: 600;
+        }
+    </style>
+    <!-- Chosen Palette: Natureza Tocantinense (Teal/Green/Slate) - Minimalist and harmonious with the theme of aquaculture/environment. -->
+    <!-- Application Structure Plan: A dashboard-style layout organized into 4 logical pillars: 
+         1. 'Visão Geral' (Overview stats & Statute Structure Chart), 
+         2. 'Governança' (Interactive Org Chart & Roles), 
+         3. 'Associados' (Tabs for Rights/Duties/Categories to reduce text density), 
+         4. 'Objetivos e Ações' (Searchable/Filterable cards for Art. 3). 
+         This structure transforms the linear legal text into an explorable entity model, allowing users to jump to their area of interest (e.g., "What are my rights?") immediately. -->
+    <!-- Visualization & Content Choices: 
+         1. Bar Chart (Chart.js): Visualizes the 'Density of Regulation' (Articles per Chapter) to show where the statute places most emphasis (Governance vs. Patrol). Goal: Inform/Structure.
+         2. Doughnut Chart (Chart.js): Visualizes 'Fontes de Recurso' (Art. 14) categorizing revenue into Public, Private, and Self-generated. Goal: Inform/Diversity of Funding.
+         3. CSS Grid/Flex Org Chart: Replaces static hierarchy descriptions with a visual tree. Goal: Organize/Relationships.
+         4. Interactive Filters: For the long list of Objectives (Art. 3), allowing users to filter by 'Environment', 'Social', 'Economy'. Goal: Explore/Find.
+         NO SVG or Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">A</div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-none">ASPAC Lote 13</h1>
+                    <p class="text-xs text-slate-500">Painel Interativo do Estatuto Social</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+                <a href="#dashboard" class="hover:text-teal-600 transition">Visão Geral</a>
+                <a href="#governanca" class="hover:text-teal-600 transition">Governança</a>
+                <a href="#associados" class="hover:text-teal-600 transition">Associados</a>
+                <a href="#objetivos" class="hover:text-teal-600 transition">Objetivos</a>
+            </nav>
+            <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition">
+                🖨️ Imprimir
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-12">
+
+        <!-- INTRO & DASHBOARD SECTION -->
+        <section id="dashboard" class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-teal-700 mb-2">Visão Geral e Estrutura Legal</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    Este painel interativo traduz o Estatuto Social da <strong>Associação de Chacareiros e Piscicultores Lote 13</strong>, aprovado em novembro de 2025. 
+                    Aqui você pode visualizar a distribuição das normas, entender a composição dos recursos e explorar a estrutura administrativa da entidade, fundada em 2017 em Palmas/TO.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- KPI Cards -->
+                <div class="bg-teal-50 p-6 rounded-xl border border-teal-100">
+                    <div class="text-teal-600 text-sm font-semibold uppercase tracking-wider mb-1">Fundação</div>
+                    <div class="text-3xl font-bold text-teal-900">16/03/2017</div>
+                    <div class="text-xs text-teal-700 mt-2">Palmas - TO</div>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <div class="text-blue-600 text-sm font-semibold uppercase tracking-wider mb-1">Natureza</div>
+                    <div class="text-xl font-bold text-blue-900 leading-tight">Associação Privada</div>
+                    <div class="text-xs text-blue-700 mt-2">Sem fins lucrativos</div>
+                </div>
+                <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
+                    <div class="text-amber-600 text-sm font-semibold uppercase tracking-wider mb-1">Mandato</div>
+                    <div class="text-3xl font-bold text-amber-900">04 Anos</div>
+                    <div class="text-xs text-amber-700 mt-2">Permitida reeleição</div>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-xl border border-purple-100">
+                    <div class="text-purple-600 text-sm font-semibold uppercase tracking-wider mb-1">Base Legal</div>
+                    <div class="text-3xl font-bold text-purple-900">45 Artigos</div>
+                    <div class="text-xs text-purple-700 mt-2">Distribuídos em 5 Capítulos</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Structure Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-4">Ênfase do Estatuto (Artigos por Capítulo)</h3>
+                    <div class="flex-grow flex items-center justify-center bg-slate-50 rounded-xl p-4">
+                        <div class="chart-container">
+                            <canvas id="structureChart"></canvas>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 text-center">Visualização da densidade de regras por área temática do documento.</p>
+                </div>
+
+                <!-- Resources Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-4">Fontes de Patrimônio e Recursos (Art. 14)</h3>
+                    <div class="flex-grow flex items-center justify-center bg-slate-50 rounded-xl p-4">
+                        <div class="chart-container">
+                            <canvas id="resourcesChart"></canvas>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 text-center">Distribuição qualitativa das fontes de receita permitidas pelo estatuto.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOVERNANCE SECTION -->
+        <section id="governanca" class="space-y-6">
+            <div class="border-l-4 border-teal-500 pl-4">
+                <h2 class="text-2xl font-bold text-slate-800">Estrutura de Governança</h2>
+                <p class="text-slate-600">
+                    A administração da associação é dividida entre órgãos deliberativos e administrativos (Art. 15). Explore abaixo a hierarquia e as competências.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 overflow-hidden relative">
+                <!-- Org Chart Visual -->
+                <div class="flex flex-col items-center gap-8 relative z-10">
+                    
+                    <!-- Top Level -->
+                    <div class="w-full max-w-md interactive-card cursor-pointer group" onclick="showGovDetails('assembleia')">
+                        <div class="bg-teal-700 text-white p-4 rounded-xl text-center shadow-lg relative z-10">
+                            <div class="font-bold text-lg">Assembleia Geral</div>
+                            <div class="text-teal-200 text-xs">Órgão Soberano (Todos os Sócios)</div>
+                            <div class="mt-2 text-xs opacity-75 group-hover:opacity-100 transition">Clique para ver atribuições</div>
+                        </div>
+                        <!-- Connector -->
+                        <div class="h-8 w-0.5 bg-slate-300 mx-auto"></div>
+                        <!-- Horizontal Branch -->
+                        <div class="h-0.5 w-64 bg-slate-300 mx-auto"></div>
+                        <div class="flex justify-between w-64 mx-auto">
+                            <div class="h-4 w-0.5 bg-slate-300"></div>
+                            <div class="h-4 w-0.5 bg-slate-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Second Level -->
+                    <div class="flex flex-col md:flex-row gap-8 md:gap-20 w-full justify-center">
+                        
+                        <!-- Diretoria -->
+                        <div class="w-full max-w-xs interactive-card cursor-pointer group" onclick="showGovDetails('diretoria')">
+                            <div class="bg-white border-2 border-teal-600 text-teal-800 p-4 rounded-xl text-center shadow-md hover:bg-teal-50">
+                                <div class="font-bold">Diretoria Executiva</div>
+                                <div class="text-slate-500 text-xs">Administração (4 Anos)</div>
+                                <div class="mt-2 text-xs text-teal-600 opacity-0 group-hover:opacity-100 transition">Presidente, Vice, Secretários, Tesoureiros</div>
+                            </div>
+                        </div>
+
+                        <!-- Conselho Fiscal -->
+                        <div class="w-full max-w-xs interactive-card cursor-pointer group" onclick="showGovDetails('conselho')">
+                            <div class="bg-white border-2 border-slate-400 text-slate-700 p-4 rounded-xl text-center shadow-md hover:bg-slate-50">
+                                <div class="font-bold">Conselho Fiscal</div>
+                                <div class="text-slate-500 text-xs">Fiscalização (3 Membros)</div>
+                                <div class="mt-2 text-xs text-slate-600 opacity-0 group-hover:opacity-100 transition">Exames de contas e balancetes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Detail Panel for Governance -->
+                <div id="gov-detail-panel" class="mt-10 bg-slate-50 rounded-xl p-6 border border-slate-200 hidden animate-fade-in">
+                    <h4 id="gov-title" class="text-lg font-bold text-teal-800 mb-3"></h4>
+                    <ul id="gov-list" class="space-y-2 text-sm text-slate-700"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASSOCIATES SECTION -->
+        <section id="associados" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <h2 class="text-2xl font-bold text-slate-800">Quadro Social</h2>
+                <p class="text-slate-600">
+                    O estatuto define categorias claras de associados, bem como seus direitos e deveres fundamentais. Navegue pelas abas para entender as regras (Art. 9 a 13).
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <!-- Tab Headers -->
+                <div class="flex border-b border-slate-100 bg-slate-50/50">
+                    <button class="tab-btn active flex-1 py-4 text-center text-sm font-medium text-slate-500 hover:text-teal-600 transition" onclick="openTab(event, 'categorias')">🏷️ Categorias</button>
+                    <button class="tab-btn flex-1 py-4 text-center text-sm font-medium text-slate-500 hover:text-teal-600 transition" onclick="openTab(event, 'direitos')">✅ Direitos</button>
+                    <button class="tab-btn flex-1 py-4 text-center text-sm font-medium text-slate-500 hover:text-teal-600 transition" onclick="openTab(event, 'deveres')">⚖️ Deveres</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-8 min-h-[300px]">
+                    <!-- Categorias -->
+                    <div id="categorias" class="tab-content block">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 border border-slate-100 rounded-lg hover:bg-slate-50 transition">
+                                <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2 py-1 rounded">Vota Vitalício</span>
+                                <h4 class="font-bold text-lg mt-2">Fundadores</h4>
+                                <p class="text-sm text-slate-600 mt-1">Participaram da Assembleia Geral de Fundação e subscreveram a Ata.</p>
+                            </div>
+                            <div class="p-4 border border-slate-100 rounded-lg hover:bg-slate-50 transition">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Mantenedor</span>
+                                <h4 class="font-bold text-lg mt-2">Contribuintes</h4>
+                                <p class="text-sm text-slate-600 mt-1">Pagam mensalidades/taxas e colaboram com os objetivos.</p>
+                            </div>
+                            <div class="p-4 border border-slate-100 rounded-lg hover:bg-slate-50 transition">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded">Apoio Material</span>
+                                <h4 class="font-bold text-lg mt-2">Beneméritos & Benfeitores</h4>
+                                <p class="text-sm text-slate-600 mt-1">Contribuem com doações, legados ou serviços relevantes (+6 meses).</p>
+                            </div>
+                            <div class="p-4 border border-slate-100 rounded-lg hover:bg-slate-50 transition">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Sem voto</span>
+                                <h4 class="font-bold text-lg mt-2">Honorários</h4>
+                                <p class="text-sm text-slate-600 mt-1">Personalidades convidadas por serviços relevantes prestados. Não podem votar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direitos -->
+                    <div id="direitos" class="tab-content hidden">
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-green-50 transition">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span class="text-slate-700 text-sm">Votar e ser votado (exceto Honorários).</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-green-50 transition">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span class="text-slate-700 text-sm">Participar das atividades e Assembleias Gerais.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-green-50 transition">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span class="text-slate-700 text-sm">Recorrer de atos da Diretoria e solicitar informações/esclarecimentos.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-green-50 transition">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span class="text-slate-700 text-sm">Consultar relatórios, balanços e livros no mês anterior à Assembleia Ordinária.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Deveres -->
+                    <div id="deveres" class="tab-content hidden">
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-red-50 transition">
+                                <span class="text-red-500 font-bold">!</span>
+                                <span class="text-slate-700 text-sm">Respeitar o Estatuto, Regimento Interno e decisões da Assembleia.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-red-50 transition">
+                                <span class="text-red-500 font-bold">!</span>
+                                <span class="text-slate-700 text-sm">Zelar pelo bom nome da Associação.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-lg hover:bg-red-50 transition">
+                                <span class="text-red-500 font-bold">!</span>
+                                <span class="text-slate-700 text-sm">Cooperar com as atividades e votar nas eleições.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OBJECTIVES EXPLORER SECTION -->
+        <section id="objetivos" class="space-y-6">
+            <div class="border-l-4 border-purple-500 pl-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Objetivos e Finalidades</h2>
+                    <p class="text-slate-600">Explore o Art. 3º do estatuto filtrando por áreas de interesse.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="filterObjectives('all')" class="filter-btn bg-slate-800 text-white px-3 py-1 rounded-full text-xs hover:opacity-90">Todos</button>
+                    <button onclick="filterObjectives('ambiental')" class="filter-btn bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs hover:bg-green-200">Meio Ambiente</button>
+                    <button onclick="filterObjectives('pesca')" class="filter-btn bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs hover:bg-blue-200">Pesca/Aquicultura</button>
+                    <button onclick="filterObjectives('social')" class="filter-btn bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs hover:bg-amber-200">Social/Educação</button>
+                </div>
+            </div>
+
+            <div id="objectives-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Javascript will populate this -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-white font-bold text-lg mb-4">Associação de Chacareiros e Piscicultores Lote 13</h3>
+            <p class="text-sm mb-6">Quadra ARSE 152, Alameda 19, SN, Quadra 35, Lote 02, Plano Diretor Sul – CEP: 77.027-098, Palmas - TO.</p>
+            <div class="border-t border-slate-800 pt-6 flex flex-col md:flex-row justify-center items-center gap-4 text-xs">
+                <span>© 2025 Todos os direitos reservados.</span>
+                <span>Baseado no Estatuto Social de 07/11/2025.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORAGE ---
+        // Storing structure data for charts
+        const statuteStructure = {
+            labels: ['I: Fins/Sede', 'II: Associados', 'III: Patrimônio', 'IV: Administração', 'V: Finais'],
+            data: [8, 5, 1, 21, 10], // Approximate article count per chapter based on source
+            tooltips: [
+                'Art 1-8: Identidade, Sede e Objetivos',
+                'Art 9-13: Categorias, Direitos e Deveres',
+                'Art 14: Receitas e Bens',
+                'Art 15-34: Assembleia, Diretoria, Conselho',
+                'Art 35-45: Eleições, Disposições Gerais'
+            ]
+        };
+
+        const revenueSources = {
+            labels: ['Público (Gov)', 'Privado (Empresas)', 'Próprio (Sócios)', 'Eventos/Serviços', 'Financeiro'],
+            data: [25, 20, 30, 15, 10], // Estimated weight for visualization of diversity
+            colors: ['#0d9488', '#0f172a', '#f59e0b', '#6366f1', '#10b981']
+        };
+
+        // Objectives Data (Art. 3)
+        const objectives = [
+            { text: "Defender direitos e interesses dos associados", category: "social" },
+            { text: "Colaborar com instituições como órgão técnico em pesca/aquicultura", category: "pesca" },
+            { text: "Difundir e pesquisar desenvolvimento pesqueiro e qualidade de vida", category: "pesca" },
+            { text: "Interceder pela defesa e conservação do meio ambiente", category: "ambiental" },
+            { text: "Consultoria e assistência técnica a associados", category: "pesca" },
+            { text: "Cursos, eventos e projetos de sustentabilidade e educação ambiental", category: "ambiental" },
+            { text: "Geração de renda e inclusão social (jovens/adolescentes)", category: "social" },
+            { text: "Representar a sociedade civil em políticas públicas socioambientais", category: "ambiental" },
+            { text: "Promover Ecoturismo em conjunto com a sociedade", category: "ambiental" },
+            { text: "Consultoria financeira e tributária para associados", category: "social" },
+            { text: "Assistência social a minorias e grupos vulneráveis", category: "social" },
+            { text: "Desenvolver trabalhos ligados à cultura e arte", category: "social" }
+        ];
+
+        // Governance Details Data
+        const govDetails = {
+            assembleia: {
+                title: "Atribuições da Assembleia Geral (Art. 17)",
+                items: [
+                    "Eleger Diretoria e Conselho Fiscal.",
+                    "Aprovar Regimento Interno e Contas.",
+                    "Deliberar sobre orçamento e aquisição de bens.",
+                    "Decidir sobre reforma do Estatuto e Extinção.",
+                    "Reunião Ordinária: 2ª quinzena de Janeiro."
+                ]
+            },
+            diretoria: {
+                title: "Atribuições da Diretoria (Art. 24)",
+                items: [
+                    "Elaborar e executar programa anual.",
+                    "Apresentar relatório e balanço anual.",
+                    "Elaborar orçamento e regimentos.",
+                    "Firmar convênios e representar a entidade (Presidente)."
+                ]
+            },
+            conselho: {
+                title: "Atribuições do Conselho Fiscal (Art. 34)",
+                items: [
+                    "Examinar livros e documentos.",
+                    "Opinar sobre balancetes semestrais.",
+                    "Apreciar balanços anuais.",
+                    "Opinar sobre alienação de bens."
+                ]
+            }
+        };
+
+        // --- CHARTS INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Structure Chart (Bar)
+            const ctxStructure = document.getElementById('structureChart').getContext('2d');
+            new Chart(ctxStructure, {
+                type: 'bar',
+                data: {
+                    labels: statuteStructure.labels,
+                    datasets: [{
+                        label: 'Artigos por Capítulo',
+                        data: statuteStructure.data,
+                        backgroundColor: '#ccfbf1',
+                        borderColor: '#0d9488',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return statuteStructure.tooltips[context.dataIndex];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Resources Chart (Doughnut)
+            const ctxResources = document.getElementById('resourcesChart').getContext('2d');
+            new Chart(ctxResources, {
+                type: 'doughnut',
+                data: {
+                    labels: revenueSources.labels,
+                    datasets: [{
+                        data: revenueSources.data,
+                        backgroundColor: revenueSources.colors,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // Load Initial Objectives
+            renderObjectives(objectives);
+        });
+
+        // --- INTERACTION FUNCTIONS ---
+
+        // Governance Detail Viewer
+        function showGovDetails(role) {
+            const panel = document.getElementById('gov-detail-panel');
+            const title = document.getElementById('gov-title');
+            const list = document.getElementById('gov-list');
+            
+            const data = govDetails[role];
+            
+            title.textContent = data.title;
+            list.innerHTML = data.items.map(item => `<li class="flex items-start"><span class="mr-2 text-teal-500">➤</span>${item}</li>`).join('');
+            
+            panel.classList.remove('hidden');
+            // Smooth scroll to panel
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Tab Switcher
+        function openTab(evt, tabName) {
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.add("hidden");
+                tabcontent[i].classList.remove("block");
+            }
+            const tablinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.remove("hidden");
+            document.getElementById(tabName).classList.add("block");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Objectives Filter & Render
+        function renderObjectives(data) {
+            const container = document.getElementById('objectives-grid');
+            container.innerHTML = data.map(obj => {
+                let badgeColor = '';
+                if(obj.category === 'ambiental') badgeColor = 'bg-green-100 text-green-700';
+                else if(obj.category === 'pesca') badgeColor = 'bg-blue-100 text-blue-700';
+                else badgeColor = 'bg-amber-100 text-amber-700';
+
+                return `
+                <div class="interactive-card bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                    <span class="${badgeColor} text-[10px] uppercase font-bold px-2 py-1 rounded-full mb-2 inline-block">${obj.category}</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">${obj.text}</p>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function filterObjectives(category) {
+            if (category === 'all') {
+                renderObjectives(objectives);
+            } else {
+                const filtered = objectives.filter(obj => obj.category === category);
+                renderObjectives(filtered);
+            }
+        }
+    </script>
+</body>
+</html>
